@@ -139,3 +139,9 @@ CREATE TABLE configuracao_slack (
     CONSTRAINT fk_config_slack_empresa
         FOREIGN KEY (empresa_id) REFERENCES empresa(id)
 );
+
+CREATE INDEX idx_captura_data_maquina_comp
+    ON captura (data_hora, maquina_id, componentes_id);
+
+CREATE INDEX idx_alerta_data
+    ON historico_alerta (data_hora, id);
